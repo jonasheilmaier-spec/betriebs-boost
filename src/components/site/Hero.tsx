@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { Camera, Check, Phone } from "lucide-react";
-import { PHONE_TEL } from "@/lib/contact";
+import { Camera, Check, Phone, MessageCircle } from "lucide-react";
+import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from "@/lib/contact";
 
 const Chip = ({ children, className }: { children: React.ReactNode; className: string }) => (
   <div className={`absolute z-10 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-semibold shadow-card ${className}`}>
@@ -46,17 +46,18 @@ const Hero = () => (
           Weniger Büroarbeit. Mehr Zeit für Ihr <span className="text-primary">Handwerk.</span>
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-          Ich automatisiere Berichte, Stundenerfassung, E-Mails und Angebote in Handwerksbetrieben. Persönlich bei Ihnen vor Ort in Bayern.
+          Tagesberichte, Stunden, Material und E-Mails werden direkt auf der Baustelle erfasst – statt abends am Küchentisch getippt.
         </p>
-        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-          <Button asChild size="lg" className="h-14 rounded-[10px] px-8 text-base font-semibold">
-            <a href="#kontakt">Erstgespräch anfragen</a>
+        <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Button asChild size="lg" className="h-14 rounded-[10px] bg-primary px-8 text-base font-semibold">
+            <a href="#kontakt">Kostenloses Gespräch (15 Min.)</a>
           </Button>
           <Button asChild size="lg" variant="outline" className="h-14 rounded-[10px] border-input bg-card px-8 text-base font-semibold">
-            <a href={PHONE_TEL}><Phone className="h-4 w-4" /> Direkt anrufen</a>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" /> Per WhatsApp schreiben</a>
           </Button>
         </div>
-        <p className="mt-5 text-sm text-muted-foreground">Kostenlos · Unverbindlich · Ohne Verkaufsdruck</p>
+        <p className="mt-5 text-sm text-muted-foreground">Antwort in der Regel am selben Werktag.</p>
+        <a href={PHONE_TEL} className="mt-3 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"><Phone className="h-4 w-4" /> {PHONE_DISPLAY}</a>
       </div>
       <PhoneMockup />
     </div>

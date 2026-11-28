@@ -23,7 +23,8 @@ const PricingSection = () => (
       </div>
       <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xl font-semibold">4 Wochen testen, danach monatlich kündbar.</p>
+          <p className="text-xl font-semibold">4 Wochen testen. Danach monatlich kündbar. Kein Vertrag über Jahre.</p>
+          <p className="mt-3 text-lg text-paper-muted">Ich nehme bis Frühjahr nur eine kleine Zahl an Betrieben auf, damit jeder Betrieb wirklich betreut wird.</p>
           <p className="mt-1 font-mono text-sm text-primary">[PREISE VOR VERÖFFENTLICHUNG PRÜFEN]</p>
         </div>
         <Button asChild size="lg" className="h-14 rounded-[10px] px-8 text-base font-semibold">

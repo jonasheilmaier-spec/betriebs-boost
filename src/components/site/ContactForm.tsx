@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import { contactFormSchema as schema, type ContactFormValues as Values } from "@/lib/contact-form";
 import { Link } from "react-router-dom";
 import { CheckCircle2, Loader2, Phone, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -9,21 +9,9 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { EMAIL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from "@/lib/contact";
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/mkokegpa";
-
-const gewerke = ["Garten-/Landschaftsbau", "Maler", "Elektriker", "Fliesenleger", "Sanitär/Heizung", "Schreiner", "Zimmerer", "Bau/Tiefbau", "Sonstiges"];
-
-const schema = z.object({
-  name: z.string().trim().min(2, "Bitte Namen angeben.").max(100),
-  phone: z.string().trim().min(6, "Bitte Telefonnummer angeben.").max(40).regex(/^[0-9+()\-\s/]+$/, "Nur Ziffern und + ( ) - /"),
-  gewerk: z.string().optional(),
-  problem: z.string().trim().max(1000).optional(),
-  privacy: z.literal(true, { errorMap: () => ({ message: "Bitte Datenschutz bestätigen." }) }),
-});
-type Values = z.infer<typeof schema>;
 
 const field = "h-14 rounded-xl border-input bg-background text-base";
 
@@ -32,7 +20,7 @@ const ContactForm = () => {
   const form = useForm<Values>({
     resolver: zodResolver(schema),
     mode: "onTouched",
-    defaultValues: { name: "", phone: "", gewerk: "", problem: "", privacy: false as unknown as true },
+    defaultValues: { name: "", phone: "", message: "", privacy: false as unknown as true },
   });
 
   const onSubmit = async (v: Values) => {
@@ -42,7 +30,7 @@ const ContactForm = () => {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          name: v.name, telefon: v.phone, gewerk: v.gewerk || "-", zeitfresser: v.problem || "-",
+          name: v.name, telefon: v.phone, nachricht: v.message || "-",
           _subject: `Neue Anfrage von ${v.name}`,
         }),
       });
@@ -58,8 +46,8 @@ const ContactForm = () => {
     <section id="kontakt" className="section bg-surface-soft">
       <div className="container-tight grid gap-10 lg:grid-cols-[1fr_1.2fr]">
         <div>
-          <h2 className="text-headline">Erstgespräch <span className="text-primary">vereinbaren.</span></h2>
-          <p className="mt-6 text-xl text-muted-foreground">Kurz und unverbindlich. Ich melde mich zeitnah bei Ihnen.</p>
+          <h2 className="text-headline">Erstgespräch <span className="text-primary">vereinbaren</span></h2>
+          <p className="mt-6 text-xl text-muted-foreground">15 Minuten, kostenlos. Ich schaue mir an, wo bei Ihnen am meisten Zeit verloren geht – und sage Ihnen ehrlich, ob sich Automatisierung lohnt.</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
             <Button asChild size="lg" variant="outline" className="h-14 rounded-[10px] border-input bg-card px-6 text-base">
               <a href={PHONE_TEL}><Phone className="h-5 w-5" /> Anrufen · {PHONE_DISPLAY}</a>
@@ -88,16 +76,8 @@ const ContactForm = () => {
                     <FormItem><FormLabel>Telefon *</FormLabel><FormControl><Input className={field} type="tel" autoComplete="tel" {...f} /></FormControl><FormMessage /></FormItem>
                   )} />
                 </div>
-                <FormField control={form.control} name="gewerk" render={({ field: f }) => (
-                  <FormItem><FormLabel>Gewerk (optional)</FormLabel>
-                    <Select onValueChange={f.onChange} value={f.value}>
-                      <FormControl><SelectTrigger className={field}><SelectValue placeholder="Bitte wählen" /></SelectTrigger></FormControl>
-                      <SelectContent>{gewerke.map((g) => <SelectItem key={g} value={g}>{g}</SelectItem>)}</SelectContent>
-                    </Select>
-                  </FormItem>
-                )} />
-                <FormField control={form.control} name="problem" render={({ field: f }) => (
-                  <FormItem><FormLabel>Was kostet Sie gerade am meisten Zeit? (optional)</FormLabel>
+                <FormField control={form.control} name="message" render={({ field: f }) => (
+                  <FormItem><FormLabel>Nachricht (optional)</FormLabel>
                     <FormControl><Textarea rows={4} className="rounded-xl border-input bg-background text-base" {...f} /></FormControl><FormMessage /></FormItem>
                 )} />
                 <FormField control={form.control} name="privacy" render={({ field: f }) => (
@@ -115,11 +95,12 @@ const ContactForm = () => {
                   <p className="text-sm text-destructive">Hat nicht geklappt. Bitte nochmal versuchen oder direkt an <a className="underline" href={`mailto:${EMAIL}`}>{EMAIL}</a> schreiben.</p>
                 )}
                 <Button type="submit" size="lg" disabled={status === "sending"} className="h-14 w-full rounded-[10px] text-base font-semibold">
-                  {status === "sending" ? <><Loader2 className="h-5 w-5 animate-spin" /> Wird gesendet…</> : "Erstgespräch anfragen"}
+                  {status === "sending" ? <><Loader2 className="h-5 w-5 animate-spin" /> Wird gesendet…</> : "Gespräch anfragen"}
                 </Button>
               </form>
             </Form>
           )}
+          <p className="mt-6 text-sm text-muted-foreground">Kennen Sie einen Betrieb, dem das helfen würde? Ein kurzer Hinweis genügt.</p>
         </div>
       </div>
     </section>
