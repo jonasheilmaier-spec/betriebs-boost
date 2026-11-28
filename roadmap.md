@@ -7,3 +7,4 @@
 - [x] Update requested copy, hero contacts, problem cards, pilot and pricing text.
 - [x] Move calculator after problem section and add employee section after services.
 - [x] Simplify contact form and verify mobile/desktop and form flow with simulated delivery.
+- [x] Switch to locally served Archivo/Inter, drop Google Fonts links, and trim privacy-policy sections 8 and 9.
