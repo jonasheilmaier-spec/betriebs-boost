@@ -1,43 +1,17 @@
-import { Mail } from "lucide-react";
 import { Link } from "react-router-dom";
+import { EMAIL } from "@/lib/contact";
 
-const Footer = () => {
-  return (
-    <footer className="bg-surface-dark text-surface-dark-foreground">
-      <div className="container-tight py-12">
-        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="inline-block h-2.5 w-2.5 rounded-sm bg-accent" aria-hidden />
-              <span className="text-lg font-bold">Betriebshelfer</span>
-            </div>
-            <p className="mt-3 max-w-sm text-sm text-white/70">
-              AI-Automatisierung für Handwerksbetriebe in Bayern.
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-4 text-sm md:items-end">
-            <a
-              href="mailto:info@betriebshelfer.org"
-              className="inline-flex items-center gap-2 text-white/85 hover:text-white"
-            >
-              <Mail className="h-4 w-4 text-accent" />
-              info@betriebshelfer.org
-            </a>
-            <div className="flex items-center gap-4 text-white/70">
-              <Link to="/impressum" className="hover:text-white">Impressum</Link>
-              <span className="text-white/30">|</span>
-              <Link to="/datenschutz" className="hover:text-white">Datenschutz</Link>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-10 border-t border-white/10 pt-6 text-xs text-white/50">
-          © {new Date().getFullYear()} Betriebshelfer. Alle Rechte vorbehalten.
-        </div>
-      </div>
-    </footer>
-  );
-};
+const Footer = () => (
+  <footer className="border-t border-border pb-24 md:pb-0">
+    <div className="container-tight flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
+      <span className="font-display text-lg font-black">Betriebs<span className="text-primary">helfer</span></span>
+      <nav className="flex flex-wrap gap-6 text-sm text-muted-foreground">
+        <Link to="/impressum" className="hover:text-foreground">Impressum</Link>
+        <Link to="/datenschutz" className="hover:text-foreground">Datenschutz</Link>
+        <a href={`mailto:${EMAIL}`} className="hover:text-foreground">{EMAIL}</a>
+      </nav>
+    </div>
+  </footer>
+);
 
 export default Footer;

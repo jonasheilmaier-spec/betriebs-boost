@@ -1,47 +1,28 @@
+import Reveal from "./Reveal";
+
 const steps = [
-  {
-    n: "1",
-    title: "Kostenloses Erstgespräch",
-    text: "Wir schauen uns Ihren Betrieb an.",
-  },
-  {
-    n: "2",
-    title: "Analyse & Konzept",
-    text: "Wir identifizieren, wo die meiste Zeit verloren geht.",
-  },
-  {
-    n: "3",
-    title: "Umsetzung vor Ort",
-    text: "Wir implementieren die Automatisierung direkt bei Ihnen.",
-  },
+  { n: "01", title: "Gespräch", text: "Wir schauen uns Ihren Betrieb an." },
+  { n: "02", title: "Konzept", text: "Ich zeige Ihnen, wo die meiste Zeit verloren geht." },
+  { n: "03", title: "Umsetzung", text: "Ich baue es bei Ihnen vor Ort und weise Ihr Team ein." },
 ];
 
-const HowItWorks = () => {
-  return (
-    <section id="ablauf" className="bg-background py-20 sm:py-24">
-      <div className="container-tight">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">So läuft es ab</h2>
-          <p className="mt-4 text-base text-muted-foreground">
-            In drei klaren Schritten — ohne langes Hin und Her.
-          </p>
-        </div>
-
-        <ol className="mt-14 grid gap-8 md:grid-cols-3 md:gap-6">
-          {steps.map((s) => (
-            <li
-              key={s.n}
-              className="relative rounded-xl border border-border bg-card p-7 shadow-card"
-            >
-              <span className="text-4xl font-bold leading-none text-accent">{s.n}</span>
-              <h3 className="mt-4 text-lg font-semibold text-primary">{s.title}</h3>
-              <p className="mt-2 text-base leading-relaxed text-muted-foreground">{s.text}</p>
+const HowItWorks = () => (
+  <section id="ablauf" className="section">
+    <div className="container-tight">
+      <Reveal><h2 className="text-headline">Drei Schritte. <span className="text-primary">Kein Behördengang.</span></h2></Reveal>
+      <ol className="mt-14 grid gap-4 md:grid-cols-3">
+        {steps.map((s, i) => (
+          <Reveal key={s.n} delay={i * 100}>
+            <li className="h-full list-none border-t-2 border-primary pt-6">
+              <span className="font-display text-6xl font-black text-primary">{s.n}</span>
+              <h3 className="mt-3 text-2xl font-bold">{s.title}</h3>
+              <p className="mt-2 text-lg text-muted-foreground">{s.text}</p>
             </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-};
+          </Reveal>
+        ))}
+      </ol>
+    </div>
+  </section>
+);
 
 export default HowItWorks;

@@ -2,111 +2,52 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
-
+import { Link } from "react-router-dom";
+import { CheckCircle2, Loader2, Phone, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  Form,
-  FormControl,
-  FormDescription,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { EMAIL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from "@/lib/contact";
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/mkokegpa";
 
-const branchen = [
-  "Maler",
-  "Elektriker",
-  "Fliesenleger",
-  "Sanitär/Heizung",
-  "Schreiner",
-  "Zimmerer",
-  "Bau/Tiefbau",
-  "Sonstiges",
-] as const;
-
-const teamSizes = ["1–5", "6–15", "16–30", "Mehr als 30"] as const;
+const gewerke = ["Garten-/Landschaftsbau", "Maler", "Elektriker", "Fliesenleger", "Sanitär/Heizung", "Schreiner", "Zimmerer", "Bau/Tiefbau", "Sonstiges"];
 
 const schema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(2, { message: "Bitte geben Sie Ihren Namen an." })
-    .max(100),
-  phone: z
-    .string()
-    .trim()
-    .min(6, { message: "Bitte geben Sie eine gültige Telefonnummer an." })
-    .max(40)
-    .regex(/^[0-9+()\-\s/]+$/, { message: "Nur Ziffern und + ( ) - / sind erlaubt." }),
-  email: z
-    .string()
-    .trim()
-    .email({ message: "Bitte geben Sie eine gültige E-Mail-Adresse an." })
-    .max(255),
-  branche: z.enum(branchen, {
-    errorMap: () => ({ message: "Bitte Gewerk auswählen." }),
-  }),
-  teamSize: z.enum(teamSizes, {
-    errorMap: () => ({ message: "Bitte Mitarbeiterzahl auswählen." }),
-  }),
-  problem: z.string().trim().max(1000).optional().or(z.literal("")),
+  name: z.string().trim().min(2, "Bitte Namen angeben.").max(100),
+  phone: z.string().trim().min(6, "Bitte Telefonnummer angeben.").max(40).regex(/^[0-9+()\-\s/]+$/, "Nur Ziffern und + ( ) - /"),
+  gewerk: z.string().optional(),
+  problem: z.string().trim().max(1000).optional(),
+  privacy: z.literal(true, { errorMap: () => ({ message: "Bitte Datenschutz bestätigen." }) }),
 });
+type Values = z.infer<typeof schema>;
 
-type FormValues = z.infer<typeof schema>;
-
-type Status = "idle" | "submitting" | "success" | "error";
+const field = "h-14 rounded-xl border-input bg-background text-base";
 
 const ContactForm = () => {
-  const [status, setStatus] = useState<Status>("idle");
-
-  const form = useForm<FormValues>({
+  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const form = useForm<Values>({
     resolver: zodResolver(schema),
-    defaultValues: {
-      name: "",
-      phone: "",
-      email: "",
-      branche: undefined as unknown as FormValues["branche"],
-      teamSize: undefined as unknown as FormValues["teamSize"],
-      problem: "",
-    },
-    mode: "onBlur",
+    mode: "onTouched",
+    defaultValues: { name: "", phone: "", gewerk: "", problem: "", privacy: false as unknown as true },
   });
 
-  const onSubmit = async (values: FormValues) => {
-    setStatus("submitting");
+  const onSubmit = async (v: Values) => {
+    setStatus("sending");
     try {
       const res = await fetch(FORMSPREE_ENDPOINT, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          "Vor- und Nachname": values.name,
-          Telefonnummer: values.phone,
-          "E-Mail": values.email,
-          "Gewerk / Branche": values.branche,
-          Mitarbeiterzahl: values.teamSize,
-          "Größtes Problem": values.problem || "—",
-          _subject: `Neue Anfrage von ${values.name} (${values.branche})`,
+          name: v.name, telefon: v.phone, gewerk: v.gewerk || "-", zeitfresser: v.problem || "-",
+          _subject: `Neue Anfrage von ${v.name}`,
         }),
       });
-
-      if (!res.ok) throw new Error("Request failed");
-      setStatus("success");
+      if (!res.ok) throw new Error();
+      setStatus("done");
       form.reset();
     } catch {
       setStatus("error");
@@ -114,204 +55,68 @@ const ContactForm = () => {
   };
 
   return (
-    <section id="kontakt" className="bg-surface-soft py-20 sm:py-24">
-      <div className="container-tight">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Jetzt Erstgespräch anfragen
-          </h2>
-          <p className="mt-4 text-base text-muted-foreground">
-            Kostenlos. Unverbindlich. Persönlich in Bayern.
-          </p>
+    <section id="kontakt" className="section">
+      <div className="container-tight grid gap-10 lg:grid-cols-[1fr_1.2fr]">
+        <div>
+          <h2 className="text-headline">Reden wir <span className="text-primary">drüber.</span></h2>
+          <p className="mt-6 text-xl text-muted-foreground">Kurzes Gespräch, kein Verkaufsdruck.</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+            <Button asChild size="lg" variant="outline" className="h-14 rounded-full border-input bg-transparent px-6 text-base hover:bg-card">
+              <a href={PHONE_TEL}><Phone className="h-5 w-5" /> Anrufen · {PHONE_DISPLAY}</a>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="h-14 rounded-full border-input bg-transparent px-6 text-base hover:bg-card">
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><MessageCircle className="h-5 w-5" /> WhatsApp</a>
+            </Button>
+          </div>
         </div>
 
-        <div className="mx-auto mt-12 max-w-2xl rounded-2xl border border-border bg-card p-6 shadow-card sm:p-10">
-          {status === "success" ? (
-            <div className="flex flex-col items-center text-center">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-success/10 text-success">
-                <CheckCircle2 className="h-6 w-6" />
-              </div>
-              <h3 className="mt-4 text-xl font-semibold text-primary">
-                Vielen Dank!
-              </h3>
-              <p className="mt-2 max-w-md text-base text-muted-foreground">
-                Wir melden uns innerhalb von 24 Stunden bei Ihnen.
-              </p>
-              <Button
-                variant="outline"
-                className="mt-6"
-                onClick={() => setStatus("idle")}
-              >
-                Weitere Anfrage senden
-              </Button>
+        <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+          {status === "done" ? (
+            <div className="flex flex-col items-start gap-4 py-10">
+              <CheckCircle2 className="h-12 w-12 text-success" />
+              <p className="font-display text-4xl font-black">Angekommen. Ich melde mich.</p>
+              <Button variant="link" className="px-0 text-primary" onClick={() => setStatus("idle")}>Weitere Anfrage senden</Button>
             </div>
           ) : (
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
-                <FormField
-                  control={form.control}
-                  name="name"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Vor- und Nachname *</FormLabel>
-                      <FormControl>
-                        <Input autoComplete="name" placeholder="Max Mustermann" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
+              <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="space-y-5">
                 <div className="grid gap-5 sm:grid-cols-2">
-                  <FormField
-                    control={form.control}
-                    name="phone"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Telefonnummer *</FormLabel>
-                        <FormControl>
-                          <Input
-                            type="tel"
-                            inputMode="tel"
-                            autoComplete="tel"
-                            placeholder="+49 ..."
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormDescription>Wir rufen Sie zurück.</FormDescription>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>E-Mail-Adresse *</FormLabel>
-                        <FormControl>
-                          <Input
-                            type="email"
-                            inputMode="email"
-                            autoComplete="email"
-                            placeholder="name@firma.de"
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                  <FormField control={form.control} name="name" render={({ field: f }) => (
+                    <FormItem><FormLabel>Name *</FormLabel><FormControl><Input className={field} autoComplete="name" {...f} /></FormControl><FormMessage /></FormItem>
+                  )} />
+                  <FormField control={form.control} name="phone" render={({ field: f }) => (
+                    <FormItem><FormLabel>Telefon *</FormLabel><FormControl><Input className={field} type="tel" autoComplete="tel" {...f} /></FormControl><FormMessage /></FormItem>
+                  )} />
                 </div>
-
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <FormField
-                    control={form.control}
-                    name="branche"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Gewerk / Branche *</FormLabel>
-                        <Select onValueChange={field.onChange} value={field.value}>
-                          <FormControl>
-                            <SelectTrigger>
-                              <SelectValue placeholder="Bitte auswählen" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            {branchen.map((b) => (
-                              <SelectItem key={b} value={b}>
-                                {b}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="teamSize"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Mitarbeiterzahl *</FormLabel>
-                        <Select onValueChange={field.onChange} value={field.value}>
-                          <FormControl>
-                            <SelectTrigger>
-                              <SelectValue placeholder="Bitte auswählen" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            {teamSizes.map((t) => (
-                              <SelectItem key={t} value={t}>
-                                {t}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-
-                <FormField
-                  control={form.control}
-                  name="problem"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Größtes Problem gerade</FormLabel>
-                      <FormControl>
-                        <Textarea
-                          rows={4}
-                          placeholder="z.B. Zu viele verpasste Anrufe, Angebote dauern zu lang, ..."
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
+                <FormField control={form.control} name="gewerk" render={({ field: f }) => (
+                  <FormItem><FormLabel>Gewerk (optional)</FormLabel>
+                    <Select onValueChange={f.onChange} value={f.value}>
+                      <FormControl><SelectTrigger className={field}><SelectValue placeholder="Bitte wählen" /></SelectTrigger></FormControl>
+                      <SelectContent>{gewerke.map((g) => <SelectItem key={g} value={g}>{g}</SelectItem>)}</SelectContent>
+                    </Select>
+                  </FormItem>
+                )} />
+                <FormField control={form.control} name="problem" render={({ field: f }) => (
+                  <FormItem><FormLabel>Was kostet Sie gerade am meisten Zeit? (optional)</FormLabel>
+                    <FormControl><Textarea rows={4} className="rounded-xl border-input bg-background text-base" {...f} /></FormControl><FormMessage /></FormItem>
+                )} />
+                <FormField control={form.control} name="privacy" render={({ field: f }) => (
+                  <FormItem>
+                    <div className="flex items-start gap-3">
+                      <FormControl><Checkbox className="mt-0.5 h-6 w-6" checked={f.value} onCheckedChange={(c) => f.onChange(c === true)} /></FormControl>
+                      <FormLabel className="text-sm font-normal leading-relaxed text-muted-foreground">
+                        Ich habe die <Link to="/datenschutz" className="text-primary underline underline-offset-4">Datenschutzerklärung</Link> gelesen und bin einverstanden, dass meine Angaben zur Kontaktaufnahme verwendet werden. *
+                      </FormLabel>
+                    </div>
+                    <FormMessage />
+                  </FormItem>
+                )} />
                 {status === "error" && (
-                  <div className="flex items-start gap-3 rounded-md border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
-                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                    <p>
-                      Etwas hat nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie uns
-                      direkt an{" "}
-                      <a
-                        href="mailto:info@betriebshelfer.org"
-                        className="font-semibold underline underline-offset-2"
-                      >
-                        info@betriebshelfer.org
-                      </a>
-                      .
-                    </p>
-                  </div>
+                  <p className="text-sm text-destructive">Hat nicht geklappt. Bitte nochmal versuchen oder direkt an <a className="underline" href={`mailto:${EMAIL}`}>{EMAIL}</a> schreiben.</p>
                 )}
-
-                <Button
-                  type="submit"
-                  size="lg"
-                  disabled={status === "submitting"}
-                  className="h-12 w-full bg-accent text-base font-semibold text-accent-foreground hover:bg-accent/90"
-                >
-                  {status === "submitting" ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      Wird gesendet...
-                    </>
-                  ) : (
-                    "Anfrage absenden"
-                  )}
+                <Button type="submit" size="lg" disabled={status === "sending"} className="h-14 w-full rounded-full text-base font-semibold">
+                  {status === "sending" ? <><Loader2 className="h-5 w-5 animate-spin" /> Wird gesendet…</> : "Erstgespräch anfragen"}
                 </Button>
-
-                <p className="text-center text-xs text-muted-foreground">
-                  Mit dem Absenden erklären Sie sich einverstanden, dass wir Sie zur Bearbeitung
-                  Ihrer Anfrage kontaktieren.
-                </p>
               </form>
             </Form>
           )}

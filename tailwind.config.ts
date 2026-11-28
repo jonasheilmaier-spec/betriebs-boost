@@ -14,6 +14,7 @@ export default {
     },
     extend: {
       fontFamily: {
+        display: ['Archivo', 'Inter', 'sans-serif'],
         sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
       colors: {
@@ -54,6 +55,12 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        paper: {
+          DEFAULT: "hsl(var(--paper))",
+          card: "hsl(var(--paper-card))",
+          foreground: "hsl(var(--paper-foreground))",
+          muted: "hsl(var(--paper-muted))",
+        },
         surface: {
           soft: "hsl(var(--surface-soft))",
           dark: "hsl(var(--surface-dark))",
@@ -84,6 +91,8 @@ export default {
           from: { height: "0" },
           to: { height: "var(--radix-accordion-content-height)" },
         },
+        float: { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-12px)" } },
+        marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
         "accordion-up": {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
@@ -92,6 +101,8 @@ export default {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        float: "float 6s ease-in-out infinite",
+        marquee: "marquee 30s linear infinite",
       },
     },
   },

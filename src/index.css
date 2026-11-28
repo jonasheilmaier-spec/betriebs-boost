@@ -2,86 +2,71 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Betriebshelfer design system. All colors HSL. */
-
+/* Betriebshelfer dark design system. All colors HSL. */
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 215 35% 12%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 215 35% 12%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 215 35% 12%;
-
-    /* Dark navy / anthracite */
-    --primary: 215 45% 14%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 210 20% 96%;
-    --secondary-foreground: 215 45% 14%;
-
-    --muted: 210 20% 96%;
-    --muted-foreground: 215 15% 42%;
-
-    /* Dark navy accent (#0f172a) */
-    --accent: 222 47% 11%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 75% 48%;
+    --background: 210 9% 7%;        /* #111315 */
+    --foreground: 43 21% 94%;       /* #F3F1EC */
+    --card: 213 11% 12%;            /* #1B1E22 */
+    --card-foreground: 43 21% 94%;
+    --popover: 213 11% 12%;
+    --popover-foreground: 43 21% 94%;
+    --primary: 22 100% 54%;         /* #FF6A13 */
+    --primary-foreground: 210 9% 7%;
+    --secondary: 213 11% 16%;
+    --secondary-foreground: 43 21% 94%;
+    --muted: 213 11% 18%;
+    --muted-foreground: 40 8% 68%;
+    --accent: 22 100% 54%;
+    --accent-foreground: 210 9% 7%;
+    --destructive: 0 80% 62%;
     --destructive-foreground: 0 0% 100%;
-
-    --success: 152 60% 36%;
+    --success: 145 63% 45%;
     --success-foreground: 0 0% 100%;
+    --border: 0 0% 100% / 0.08;
+    --input: 0 0% 100% / 0.16;
+    --ring: 22 100% 54%;
+    --radius: 0.75rem;
 
-    --border: 215 20% 90%;
-    --input: 215 20% 88%;
-    --ring: 222 47% 11%;
+    --paper: 43 21% 94%;
+    --paper-card: 0 0% 100%;
+    --paper-foreground: 210 9% 7%;
+    --paper-muted: 210 6% 35%;
 
-    --radius: 0.5rem;
-
-    /* Surfaces */
-    --surface-soft: 210 25% 97%;
-    --surface-dark: 215 45% 14%;
-    --surface-dark-foreground: 0 0% 100%;
-
-    --shadow-card: 0 4px 16px -4px hsl(215 45% 14% / 0.08);
-    --shadow-card-hover: 0 12px 32px -8px hsl(215 45% 14% / 0.14);
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --surface-soft: 213 11% 12%;
+    --surface-dark: 210 9% 7%;
+    --surface-dark-foreground: 43 21% 94%;
+    --shadow-card: 0 10px 30px -12px hsl(0 0% 0% / 0.5);
+    --shadow-card-hover: 0 20px 40px -12px hsl(0 0% 0% / 0.6);
   }
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
   body {
-    @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    font-feature-settings: "ss01", "cv01";
+    @apply bg-background font-sans text-foreground antialiased;
   }
-
-  h1, h2, h3, h4 {
-    @apply font-semibold tracking-tight text-primary;
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  :focus-visible { @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background; }
 }
 
 @layer utilities {
-  .container-tight {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+  .container-tight { @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8; }
+  .section { @apply py-20 sm:py-28; }
+  .text-display { font-size: clamp(2.5rem, 8vw, 6.5rem); line-height: 0.95; @apply font-display font-black tracking-tight; }
+  .text-headline { font-size: clamp(2.25rem, 5.5vw, 4.5rem); line-height: 1; @apply font-display font-black tracking-tight; }
+  .warn-stripe {
+    background: repeating-linear-gradient(-45deg, hsl(var(--primary)) 0 14px, hsl(var(--background)) 14px 28px);
+    opacity: 0.85;
   }
 }
