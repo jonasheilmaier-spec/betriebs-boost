@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Slider } from "@/components/ui/slider";
 import { monthlySavings, formatEuro, DEFAULT_SAVE_PERCENT } from "@/lib/calculator";
-import CountUp from "./CountUp";
 import Reveal from "./Reveal";
 
 const Row = ({ label, value, display, min, max, step, onChange }: {
@@ -35,7 +34,7 @@ const CostCalculator = () => {
           <div className="flex flex-col justify-center rounded-lg border border-border bg-card shadow-card p-7">
             <p className="text-lg text-muted-foreground">Mögliche Einsparung pro Monat: bis zu</p>
             <p className="font-display text-6xl font-black leading-none sm:text-7xl" aria-live="polite">
-              <CountUp value={result} format={formatEuro} />
+              {formatEuro(result)}
             </p>
             <p className="mt-8 text-xs text-muted-foreground">Das ist eine Schätzung auf Basis Ihrer Angaben.</p>
           </div>
