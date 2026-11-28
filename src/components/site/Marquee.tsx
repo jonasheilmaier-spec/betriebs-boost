@@ -1,4 +1,4 @@
-const items = ["Tagesberichte", "Stunden", "E-Mails", "Angebote", "Rechnungen", "Termine"];
+const items = ["Berichte", "Stunden", "Material", "Fotos", "Mails"];
 
 const Marquee = () => (
   <div className="overflow-hidden border-y border-border bg-surface-soft py-5 text-marquee" aria-label={items.join(", ")}>

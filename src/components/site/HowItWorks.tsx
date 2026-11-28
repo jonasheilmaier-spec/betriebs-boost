@@ -1,7 +1,7 @@
 import Reveal from "./Reveal";
 
 const steps = [
-  { n: "01", title: "Erstgespräch", text: "Wir besprechen Ihren Betrieb und Ihre Abläufe." },
+  { n: "01", title: "Erstgespräch", text: "Ich lerne Ihren Betrieb und Ihre Abläufe kennen." },
   { n: "02", title: "Konzept", text: "Ich zeige Ihnen, wo die meiste Zeit verloren geht und was sich lohnt." },
   { n: "03", title: "Umsetzung", text: "Ich richte alles bei Ihnen vor Ort ein und weise Ihr Team ein." },
 ];

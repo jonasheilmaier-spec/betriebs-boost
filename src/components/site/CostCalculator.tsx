@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Slider } from "@/components/ui/slider";
-import { monthlySavings, formatEuro } from "@/lib/calculator";
+import { monthlySavings, formatEuro, DEFAULT_SAVE_PERCENT } from "@/lib/calculator";
 import CountUp from "./CountUp";
 import Reveal from "./Reveal";
 
@@ -19,7 +19,7 @@ const Row = ({ label, value, display, min, max, step, onChange }: {
 const CostCalculator = () => {
   const [hours, setHours] = useState(6);
   const [rate, setRate] = useState(60);
-  const [share, setShare] = useState(50);
+  const [share, setShare] = useState(DEFAULT_SAVE_PERCENT);
   const result = monthlySavings(hours, rate, share);
 
   return (

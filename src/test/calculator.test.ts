@@ -1,9 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { monthlySavings } from "@/lib/calculator";
+import { monthlySavings, DEFAULT_SAVE_PERCENT } from "@/lib/calculator";
 
 describe("monthlySavings", () => {
-  it("defaults 6 h × 60 € × 4,33 × 50 % = 779 €", () => {
-    expect(monthlySavings(6, 60, 50)).toBe(779);
+  it("defaults to 30 % savings, yielding 468 € for 6 h at 60 €", () => {
+    expect(DEFAULT_SAVE_PERCENT).toBe(30);
+    expect(monthlySavings(6, 60, DEFAULT_SAVE_PERCENT)).toBe(468);
   });
   it("100 % share gives full monthly cost", () => {
     expect(monthlySavings(6, 60, 100)).toBe(1559);

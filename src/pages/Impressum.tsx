@@ -20,7 +20,7 @@ const Impressum = () => {
         <div className="mt-10 max-w-2xl space-y-8 text-base leading-relaxed text-foreground">
           <section>
             <h2 className="text-lg font-semibold text-primary">
-              Angaben gemäß § 5 TMG
+              Angaben gemäß § 5 DDG
             </h2>
             <address className="mt-3 not-italic text-muted-foreground">
               Jonas Julian Heilmaier
@@ -54,7 +54,7 @@ const Impressum = () => {
 
           <section>
             <h2 className="text-lg font-semibold text-primary">
-              Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV
+              Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
             </h2>
             <p className="mt-3 text-muted-foreground">
               Jonas Julian Heilmaier, Gröppenstraße 8, 85465 Langenpreising

@@ -15,7 +15,8 @@ const PricingSection = () => (
           <Reveal key={p.label} delay={i * 100}>
             <div className="h-full rounded-lg border border-border bg-paper-card p-8 shadow-card">
               <p className="text-sm font-semibold uppercase tracking-widest text-paper-muted">{p.label}</p>
-              <p className="mt-4 font-display text-5xl font-black sm:text-6xl">{p.price}</p>
+              <p className="mt-4 whitespace-nowrap font-display text-4xl font-black sm:text-5xl">{p.price}</p>
+              <p className="mt-2 text-sm text-paper-muted">netto, zzgl. MwSt.</p>
               <p className="mt-3 text-lg text-paper-muted">{p.text}</p>
             </div>
           </Reveal>

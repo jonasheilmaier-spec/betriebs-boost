@@ -1,7 +1,7 @@
 import Reveal from "./Reveal";
 
 const PracticeSection = () => (
-  <section className="section">
+  <section className="section !pb-10 sm:!pb-14">
     <div className="container-tight">
       <Reveal>
         <div className="max-w-3xl">

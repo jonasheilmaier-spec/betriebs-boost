@@ -1,5 +1,6 @@
 /** Average weeks per month (52 / 12). */
 export const WEEKS_PER_MONTH = 4.33;
+export const DEFAULT_SAVE_PERCENT = 30;
 
 /** Monthly savings potential: hours/week × rate × weeks/month × share saved. */
 export function monthlySavings(hoursPerWeek: number, rate: number, savePercent: number): number {

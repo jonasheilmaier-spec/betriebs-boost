@@ -3,7 +3,7 @@ import Reveal from "./Reveal";
 
 const items = [
   { icon: KeyRound, title: "Ihre Daten, Ihre Zugänge" },
-  { icon: Server, title: "Server in der EU" },
+  { icon: Server, title: "Betriebsdaten auf Servern in Frankfurt" },
   { icon: Hand, title: "Bedienbar mit Arbeitshandschuhen" },
   { icon: WifiOff, title: "Funktioniert auch ohne Netz" },
 ];

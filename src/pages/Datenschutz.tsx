@@ -41,8 +41,7 @@ const Datenschutz = () => {
             </h2>
             <p className="mt-3 text-muted-foreground">
               Wenn Sie unser Kontaktformular nutzen, erheben wir folgende Daten:
-              Name, Telefonnummer, E-Mail-Adresse, Gewerk, Mitarbeiterzahl,
-              Ihre Nachricht. Diese Daten werden ausschließlich zur Bearbeitung
+               Name, Telefonnummer und Ihre Nachricht (optional). Diese Daten werden ausschließlich zur Bearbeitung
               Ihrer Anfrage verwendet und nicht an Dritte weitergegeben.
             </p>
             <p className="mt-3 text-muted-foreground">
@@ -62,7 +61,7 @@ const Datenschutz = () => {
                 href="https://formspree.io/legal/privacy-policy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent underline-offset-4 hover:underline"
+                 className="text-foreground underline underline-offset-4"
               >
                 formspree.io/legal/privacy-policy
               </a>
