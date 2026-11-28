@@ -5,3 +5,4 @@
 - Keep each homepage content band in a focused site component and compose their order in the page; this allows sections to move without coupling their logic.
 - Keep contact form validation in a shared schema module; this makes required and optional fields independently testable.
 - Serve all webfonts locally through @fontsource packages and never link third-party font CDNs; this keeps page loads free of external tracker-visible requests.
+- Import the contact portrait from a local source image so bundling works on external hosting without platform asset endpoints.
