@@ -1,12 +1,12 @@
-import portrait from "@/assets/jonas-portrait.jpg";
+import portrait from "@/assets/Jonas_Heilmaier.jpg.asset.json";
 import Reveal from "./Reveal";
 
 const AboutSection = () => (
   <section id="ueber-mich" className="section bg-surface-soft">
     <div className="container-tight grid items-center gap-10 md:grid-cols-[320px_1fr] md:gap-16">
       <Reveal>
-        <img src={portrait} alt="Jonas Heilmaier, Gründer von Betriebshelfer" loading="lazy"
-          className="aspect-square w-full max-w-[320px] rounded-lg border border-border object-cover object-top grayscale-[30%]" />
+        <img src={portrait.url} alt="Jonas Heilmaier, Betriebshelfer" loading="lazy"
+          className="aspect-[4/5] w-full max-w-[320px] rounded-xl border border-border object-cover object-top grayscale-[30%]" />
       </Reveal>
       <Reveal delay={100}>
         <h2 className="text-headline">Kein Berater <span className="text-primary">im Anzug.</span></h2>
