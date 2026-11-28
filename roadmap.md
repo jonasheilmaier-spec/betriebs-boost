@@ -1,6 +1,6 @@
 # Tasks
 - [x] Verify direct legal-page loads and reloads, show calculator results immediately, update metadata and service badge, and replace privacy text with accurate hosting disclosures.
-- [ ] Set portrait social-preview image once a user-provided public HTTPS image URL is available.
+- [x] Create the 1200×630 portrait social-preview JPEG at public/og-image.jpg and set the user-provided absolute image URL.
 - [x] Apply requested legal, service, pricing, security and calculator changes; verify layout and calculator.
 - [x] Apply restrained light palette and simplify visual effects without changing content or section order.
 - [x] Verify desktop/mobile rendering and existing calculator tests.
