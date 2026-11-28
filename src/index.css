@@ -2,42 +2,50 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Betriebshelfer dark design system. All colors HSL. */
+/* Betriebshelfer consulting design system. All colors HSL. */
 @layer base {
   :root {
-    --background: 210 9% 7%;        /* #111315 */
-    --foreground: 43 21% 94%;       /* #F3F1EC */
-    --card: 213 11% 12%;            /* #1B1E22 */
-    --card-foreground: 43 21% 94%;
-    --popover: 213 11% 12%;
-    --popover-foreground: 43 21% 94%;
-    --primary: 22 100% 54%;         /* #FF6A13 */
-    --primary-foreground: 210 9% 7%;
-    --secondary: 213 11% 16%;
-    --secondary-foreground: 43 21% 94%;
-    --muted: 213 11% 18%;
-    --muted-foreground: 40 8% 68%;
-    --accent: 22 100% 54%;
-    --accent-foreground: 210 9% 7%;
+    --background: 0 0% 100%;
+    --foreground: 222.2 47.4% 11.2%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 47.4% 11.2%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 47.4% 11.2%;
+    --primary: 224.3 76.3% 48%;
+    --primary-foreground: 0 0% 100%;
+    --cta: 222.2 47.4% 11.2%;
+    --secondary: 220 20% 97.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 214.3 31.8% 91.4%;
+    --muted-foreground: 215.3 19.3% 34.5%;
+    --marquee: 215 20.2% 65.1%;
+    --accent: 220 20% 97.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
     --destructive: 0 80% 62%;
     --destructive-foreground: 0 0% 100%;
-    --success: 145 63% 45%;
+    --success: 142.1 76.2% 36.3%;
     --success-foreground: 0 0% 100%;
-    --border: 0 0% 100% / 0.08;
-    --input: 0 0% 100% / 0.16;
-    --ring: 22 100% 54%;
-    --radius: 0.75rem;
+    --border: 214.3 31.8% 91.4%;
+    --input: 212.7 26.8% 83.9%;
+    --ring: 224.3 76.3% 48%;
+    --radius: 0.5rem;
 
-    --paper: 43 21% 94%;
+    --paper: 0 0% 100%;
     --paper-card: 0 0% 100%;
-    --paper-foreground: 210 9% 7%;
-    --paper-muted: 210 6% 35%;
+    --paper-foreground: 222.2 47.4% 11.2%;
+    --paper-muted: 215.3 19.3% 34.5%;
 
-    --surface-soft: 213 11% 12%;
-    --surface-dark: 210 9% 7%;
-    --surface-dark-foreground: 43 21% 94%;
-    --shadow-card: 0 10px 30px -12px hsl(0 0% 0% / 0.5);
-    --shadow-card-hover: 0 20px 40px -12px hsl(0 0% 0% / 0.6);
+    --surface-soft: 220 20% 97.1%;
+    --surface-dark: 222.2 47.4% 11.2%;
+    --surface-dark-foreground: 0 0% 100%;
+    --shadow-card: 0 2px 8px hsl(222.2 47.4% 11.2% / 0.04);
+    --shadow-card-hover: var(--shadow-card);
+  }
+  .site-dark {
+    --background: var(--surface-dark);
+    --foreground: 0 0% 100%;
+    --muted-foreground: 212.7 26.8% 83.9%;
+    --cta: var(--primary);
   }
 }
 
@@ -47,26 +55,13 @@
   body {
     @apply bg-background font-sans text-foreground antialiased;
   }
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    pointer-events: none;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  h1, h2, h3, h4 { @apply font-display; letter-spacing: 0; }
   :focus-visible { @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background; }
 }
 
 @layer utilities {
   .container-tight { @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8; }
   .section { @apply py-20 sm:py-28; }
-  .text-display { font-size: clamp(2.5rem, 8vw, 6.5rem); line-height: 0.95; @apply font-display font-black tracking-tight; }
-  .text-headline { font-size: clamp(2.25rem, 5.5vw, 4.5rem); line-height: 1; @apply font-display font-black tracking-tight; }
-  .warn-stripe {
-    background: repeating-linear-gradient(-45deg, hsl(var(--primary)) 0 14px, hsl(var(--background)) 14px 28px);
-    opacity: 0.85;
-  }
+  .text-display { @apply font-display font-bold text-4xl sm:text-5xl lg:text-6xl; line-height: 1.1; letter-spacing: 0; }
+  .text-headline { @apply font-display font-bold text-3xl sm:text-4xl lg:text-5xl; line-height: 1.15; letter-spacing: 0; }
 }

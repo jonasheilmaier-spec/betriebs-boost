@@ -5,7 +5,7 @@ const PracticeSection = () => (
   <section className="section">
     <div className="container-tight grid items-center gap-10 md:grid-cols-2">
       <Reveal>
-        <div className="flex aspect-[4/3] flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-input bg-card text-muted-foreground">
+        <div className="flex aspect-[4/3] flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-input bg-card text-muted-foreground">
           <ImageIcon className="h-8 w-8" />
           <span className="font-mono text-sm">[FOTO PILOTPROJEKT]</span>
         </div>

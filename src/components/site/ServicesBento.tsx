@@ -12,15 +12,15 @@ const tiles = [
 ];
 
 const ServicesBento = () => (
-  <section id="leistungen" className="section">
+  <section id="leistungen" className="section bg-surface-soft">
     <div className="container-tight">
       <Reveal><h2 className="text-headline">Was ich Ihnen <span className="text-primary">abnehme.</span></h2></Reveal>
       <div className="mt-14 grid auto-rows-fr gap-4 md:grid-cols-3">
         {tiles.map(({ icon: Icon, title, text, cls, big, optional }, i) => (
           <Reveal key={title} delay={i * 60} className={cn(cls)}>
-            <div className="group relative flex h-full flex-col rounded-2xl border border-border bg-card p-7 transition duration-300 hover:-translate-y-1 hover:border-primary">
+            <div className="group relative flex h-full flex-col rounded-lg border border-border bg-card p-7 shadow-card transition-colors hover:border-input">
               {optional && (
-                <span className="absolute right-5 top-5 rounded-full border border-primary/40 px-2.5 py-0.5 text-xs font-semibold text-primary">Optional</span>
+                <span className="absolute right-5 top-5 rounded-md border border-border px-2.5 py-0.5 text-xs font-semibold text-primary">Optional</span>
               )}
               <Icon className={cn("text-primary", big ? "h-12 w-12" : "h-7 w-7")} />
               <div className="mt-auto pt-8">

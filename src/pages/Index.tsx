@@ -13,7 +13,6 @@ import FaqSection from "@/components/site/FaqSection";
 import ContactForm from "@/components/site/ContactForm";
 import Footer from "@/components/site/Footer";
 import MobileCallBar from "@/components/site/MobileCallBar";
-import Stripe from "@/components/site/Stripe";
 
 const Index = () => (
   <div className="flex min-h-screen flex-col">
@@ -23,7 +22,6 @@ const Index = () => (
       <Marquee />
       <ProblemSection />
       <ServicesBento />
-      <Stripe />
       <HowItWorks />
       <TrustSection />
       <PracticeSection />
@@ -31,7 +29,6 @@ const Index = () => (
       <PricingSection />
       <AboutSection />
       <FaqSection />
-      <Stripe />
       <ContactForm />
     </main>
     <Footer />

@@ -55,22 +55,22 @@ const ContactForm = () => {
   };
 
   return (
-    <section id="kontakt" className="section">
+    <section id="kontakt" className="section bg-surface-soft">
       <div className="container-tight grid gap-10 lg:grid-cols-[1fr_1.2fr]">
         <div>
           <h2 className="text-headline">Reden wir <span className="text-primary">drüber.</span></h2>
           <p className="mt-6 text-xl text-muted-foreground">Kurzes Gespräch, kein Verkaufsdruck.</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-            <Button asChild size="lg" variant="outline" className="h-14 rounded-full border-input bg-transparent px-6 text-base hover:bg-card">
+            <Button asChild size="lg" variant="outline" className="h-14 rounded-[10px] border-input bg-card px-6 text-base">
               <a href={PHONE_TEL}><Phone className="h-5 w-5" /> Anrufen · {PHONE_DISPLAY}</a>
             </Button>
-            <Button asChild size="lg" variant="outline" className="h-14 rounded-full border-input bg-transparent px-6 text-base hover:bg-card">
+            <Button asChild size="lg" variant="outline" className="h-14 rounded-[10px] border-input bg-card px-6 text-base">
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><MessageCircle className="h-5 w-5" /> WhatsApp</a>
             </Button>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+        <div className="rounded-lg border border-border bg-card p-6 sm:p-8 shadow-card">
           {status === "done" ? (
             <div className="flex flex-col items-start gap-4 py-10">
               <CheckCircle2 className="h-12 w-12 text-success" />
@@ -114,7 +114,7 @@ const ContactForm = () => {
                 {status === "error" && (
                   <p className="text-sm text-destructive">Hat nicht geklappt. Bitte nochmal versuchen oder direkt an <a className="underline" href={`mailto:${EMAIL}`}>{EMAIL}</a> schreiben.</p>
                 )}
-                <Button type="submit" size="lg" disabled={status === "sending"} className="h-14 w-full rounded-full text-base font-semibold">
+                <Button type="submit" size="lg" disabled={status === "sending"} className="h-14 w-full rounded-[10px] text-base font-semibold">
                   {status === "sending" ? <><Loader2 className="h-5 w-5 animate-spin" /> Wird gesendet…</> : "Erstgespräch anfragen"}
                 </Button>
               </form>

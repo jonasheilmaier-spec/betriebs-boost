@@ -3,17 +3,17 @@ import { Camera, Check, Phone } from "lucide-react";
 import { PHONE_TEL } from "@/lib/contact";
 
 const Chip = ({ children, className }: { children: React.ReactNode; className: string }) => (
-  <div className={`absolute z-10 rounded-full border border-border bg-card/90 px-3 py-1.5 text-xs font-semibold shadow-lg backdrop-blur ${className}`}>
+  <div className={`absolute z-10 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-semibold shadow-card ${className}`}>
     {children}
   </div>
 );
 
 const PhoneMockup = () => (
-  <div className="relative mx-auto w-[270px] animate-float motion-reduce:animate-none">
-    <Chip className="-left-12 -top-4 text-success">Bericht gesendet ✓</Chip>
+  <div className="relative mx-auto w-[270px]">
+    <Chip className="-left-12 -top-4 text-muted-foreground">Bericht gesendet ✓</Chip>
     <Chip className="-right-12 top-28">3 Mails sortiert</Chip>
-    <Chip className="-left-14 bottom-32">Stunden: <span className="text-primary">38,5 h</span></Chip>
-    <div className="rounded-[2.5rem] border border-border bg-card p-3 shadow-2xl">
+    <Chip className="-left-14 bottom-32">Stunden: <span className="text-foreground">38,5 h</span></Chip>
+    <div className="rounded-[2.5rem] border border-border bg-muted p-3">
       <div className="rounded-[2rem] bg-background p-4">
         <div className="mx-auto mb-4 h-1.5 w-16 rounded-full bg-muted" />
         <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Tagesbericht</p>
@@ -40,7 +40,6 @@ const PhoneMockup = () => (
 
 const Hero = () => (
   <section id="top" className="relative overflow-hidden">
-    <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[700px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,hsl(var(--primary)/0.28),transparent)]" />
     <div className="container-tight relative grid items-center gap-16 py-16 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:py-28">
       <div>
         <h1 className="text-display">
@@ -51,10 +50,10 @@ const Hero = () => (
           Persönlich bei Ihnen vor Ort in Bayern. Ohne IT-Gedöns.
         </p>
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-          <Button asChild size="lg" className="h-14 rounded-full px-8 text-base font-semibold">
+          <Button asChild size="lg" className="h-14 rounded-[10px] px-8 text-base font-semibold">
             <a href="#kontakt">Erstgespräch anfragen</a>
           </Button>
-          <Button asChild size="lg" variant="outline" className="h-14 rounded-full border-input bg-transparent px-8 text-base font-semibold hover:bg-card">
+          <Button asChild size="lg" variant="outline" className="h-14 rounded-[10px] border-input bg-card px-8 text-base font-semibold">
             <a href={PHONE_TEL}><Phone className="h-4 w-4" /> Direkt anrufen</a>
           </Button>
         </div>

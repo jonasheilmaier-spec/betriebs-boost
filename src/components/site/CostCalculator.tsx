@@ -23,16 +23,16 @@ const CostCalculator = () => {
   const result = monthlySavings(hours, rate, share);
 
   return (
-    <section id="rechner" className="section">
+    <section id="rechner" className="section bg-surface-soft">
       <div className="container-tight">
         <Reveal><h2 className="text-headline">Was Büroarbeit Sie <span className="text-primary">kostet.</span></h2></Reveal>
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
-          <div className="space-y-8 rounded-2xl border border-border bg-card p-7">
+          <div className="space-y-8 rounded-lg border border-border bg-card p-7">
             <Row label="Stunden pro Woche für Büroarbeit" value={hours} display={`${hours} h`} min={1} max={30} step={1} onChange={setHours} />
             <Row label="Ihr Stundensatz" value={rate} display={`${rate} €`} min={30} max={150} step={5} onChange={setRate} />
             <Row label="Davon lässt sich sparen" value={share} display={`${share} %`} min={10} max={90} step={5} onChange={setShare} />
           </div>
-          <div className="flex flex-col justify-center rounded-2xl border border-primary/40 bg-[radial-gradient(circle_at_top_right,hsl(var(--primary)/0.2),transparent_60%)] p-7">
+          <div className="flex flex-col justify-center rounded-lg border border-border bg-card shadow-card p-7">
             <p className="text-lg text-muted-foreground">Bis zu</p>
             <p className="font-display text-6xl font-black leading-none sm:text-7xl" aria-live="polite">
               <CountUp value={result} format={formatEuro} />

@@ -19,7 +19,7 @@ const ProblemSection = () => (
       <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {problems.map(({ icon: Icon, title, text }, i) => (
           <Reveal key={title} delay={i * 80}>
-            <div className="h-full rounded-2xl border border-border bg-card p-6">
+            <div className="h-full rounded-lg border border-border bg-card p-6 shadow-card">
               <Icon className="h-7 w-7 text-primary" />
               <h3 className="mt-5 text-xl font-bold">{title}</h3>
               <p className="mt-2 text-muted-foreground">{text}</p>
