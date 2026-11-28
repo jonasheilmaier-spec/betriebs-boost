@@ -43,11 +43,10 @@ const Hero = () => (
     <div className="container-tight relative grid items-center gap-16 py-16 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:py-28">
       <div>
         <h1 className="text-display">
-          Feierabend heißt <span className="text-primary">Feierabend.</span>
+          Weniger Büroarbeit. Mehr Zeit für Ihr <span className="text-primary">Handwerk.</span>
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-          Ich automatisiere den Papierkram in Handwerksbetrieben: Berichte, Stunden, Mails, Angebote.
-          Persönlich bei Ihnen vor Ort in Bayern. Ohne IT-Gedöns.
+          Ich automatisiere Berichte, Stundenerfassung, E-Mails und Angebote in Handwerksbetrieben. Persönlich bei Ihnen vor Ort in Bayern.
         </p>
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
           <Button asChild size="lg" className="h-14 rounded-[10px] px-8 text-base font-semibold">
@@ -57,7 +56,7 @@ const Hero = () => (
             <a href={PHONE_TEL}><Phone className="h-4 w-4" /> Direkt anrufen</a>
           </Button>
         </div>
-        <p className="mt-5 text-sm text-muted-foreground">Kostenlos · Unverbindlich · Kein Verkaufsdruck</p>
+        <p className="mt-5 text-sm text-muted-foreground">Kostenlos · Unverbindlich · Ohne Verkaufsdruck</p>
       </div>
       <PhoneMockup />
     </div>

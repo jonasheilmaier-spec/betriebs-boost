@@ -2,10 +2,10 @@ import { ClipboardList, Moon, Inbox, Search } from "lucide-react";
 import Reveal from "./Reveal";
 
 const problems = [
-  { icon: ClipboardList, title: "Zettelwirtschaft", text: "Stundenzettel liegen im Auto, nicht im System." },
-  { icon: Moon, title: "Büro nach Feierabend", text: "Angebote und Rechnungen fressen den Abend." },
-  { icon: Inbox, title: "Postfach-Chaos", text: "Die wichtige Anfrage geht zwischen Werbung und Rechnungen unter." },
-  { icon: Search, title: "Stundensuche", text: "Am Monatsende fehlt die Übersicht." },
+  { icon: ClipboardList, title: "Handschriftliche Zettel", text: "Stundenzettel und Berichte gehen verloren oder werden erst abends nachgetragen." },
+  { icon: Moon, title: "Büroarbeit nach Feierabend", text: "Angebote und Rechnungen werden abends erledigt." },
+  { icon: Inbox, title: "Unübersichtliches Postfach", text: "Wichtige Kundenanfragen gehen zwischen Werbung und Rechnungen unter." },
+  { icon: Search, title: "Fehlende Übersicht", text: "Arbeitsstunden lassen sich erst am Monatsende auswerten." },
 ];
 
 const ProblemSection = () => (
@@ -13,7 +13,7 @@ const ProblemSection = () => (
     <div className="container-tight">
       <Reveal>
         <h2 className="text-headline max-w-4xl">
-          Der Tag endet auf der Baustelle. <span className="text-primary">Die Arbeit nicht.</span>
+          Der Arbeitstag endet auf der Baustelle. Die Büroarbeit <span className="text-primary">beginnt.</span>
         </h2>
       </Reveal>
       <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

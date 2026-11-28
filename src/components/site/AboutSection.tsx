@@ -9,12 +9,10 @@ const AboutSection = () => (
           className="aspect-[4/5] w-full max-w-[320px] rounded-xl border border-border object-cover object-top grayscale-[30%]" />
       </Reveal>
       <Reveal delay={100}>
-        <h2 className="text-headline">Kein Berater <span className="text-primary">im Anzug.</span></h2>
-        <p className="mt-6 text-xl font-semibold">Ich bin Jonas Heilmaier.</p>
+        <h2 className="text-headline">Ihr <span className="text-primary">Ansprechpartner.</span></h2>
+        <p className="mt-6 text-xl font-semibold">Ich bin Jonas Heilmaier, gelernter Industriemechaniker und Student der Wirtschaftsinformatik.</p>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          Gelernter Industriemechaniker, heute Wirtschaftsinformatiker. Ich war selbst in Handwerksbetrieben
-          unterwegs und weiß, wie ein Tag auf der Baustelle läuft. Deshalb baue ich Lösungen, die man mit
-          Handschuhen bedienen kann. Persönlich vor Ort im Raum München und Oberbayern.
+          Ich kenne den Arbeitsalltag in Handwerksbetrieben aus eigener Erfahrung und entwickle Lösungen, die sich einfach bedienen lassen. Persönlich vor Ort im Raum München und Oberbayern.
         </p>
       </Reveal>
     </div>

@@ -2,16 +2,16 @@ import { KeyRound, Server, Hand, WifiOff } from "lucide-react";
 import Reveal from "./Reveal";
 
 const items = [
-  { icon: KeyRound, title: "Ihre Daten, Ihre Konten" },
+  { icon: KeyRound, title: "Ihre Daten, Ihre Zugänge" },
   { icon: Server, title: "Server in der EU" },
   { icon: Hand, title: "Bedienbar mit Arbeitshandschuhen" },
-  { icon: WifiOff, title: "Läuft auch ohne Netz" },
+  { icon: WifiOff, title: "Funktioniert auch ohne Netz" },
 ];
 
 const TrustSection = () => (
   <section className="section site-dark bg-background text-foreground">
     <div className="container-tight">
-      <Reveal><h2 className="text-headline">Bodenständig <span className="text-foreground">gebaut.</span></h2></Reveal>
+      <Reveal><h2 className="text-headline">Sicher und <span className="text-primary">praxistauglich.</span></h2></Reveal>
       <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {items.map(({ icon: Icon, title }, i) => (
           <Reveal key={title} delay={i * 80}>

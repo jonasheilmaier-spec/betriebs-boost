@@ -1,15 +1,15 @@
 import Reveal from "./Reveal";
 
 const steps = [
-  { n: "01", title: "Gespräch", text: "Wir schauen uns Ihren Betrieb an." },
-  { n: "02", title: "Konzept", text: "Ich zeige Ihnen, wo die meiste Zeit verloren geht." },
-  { n: "03", title: "Umsetzung", text: "Ich baue es bei Ihnen vor Ort und weise Ihr Team ein." },
+  { n: "01", title: "Erstgespräch", text: "Wir besprechen Ihren Betrieb und Ihre Abläufe." },
+  { n: "02", title: "Konzept", text: "Ich zeige Ihnen, wo die meiste Zeit verloren geht und was sich lohnt." },
+  { n: "03", title: "Umsetzung", text: "Ich richte alles bei Ihnen vor Ort ein und weise Ihr Team ein." },
 ];
 
 const HowItWorks = () => (
   <section id="ablauf" className="section">
     <div className="container-tight">
-      <Reveal><h2 className="text-headline">Drei Schritte. <span className="text-primary">Kein Behördengang.</span></h2></Reveal>
+      <Reveal><h2 className="text-headline">In drei Schritten <span className="text-primary">zur Lösung.</span></h2></Reveal>
       <ol className="mt-14 grid gap-4 md:grid-cols-3">
         {steps.map((s, i) => (
           <Reveal key={s.n} delay={i * 100}>

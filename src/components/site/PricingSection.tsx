@@ -2,14 +2,14 @@ import { Button } from "@/components/ui/button";
 import Reveal from "./Reveal";
 
 const plans = [
-  { label: "Einrichtung, einmalig", price: "ab 1.500 €", text: "Festes Angebot nach dem Erstgespräch." },
-  { label: "Betrieb & Support, monatlich", price: "ab 300 €", text: "Inklusive Pflege, Support und Weiterentwicklung." },
+  { label: "Einrichtung (einmalig)", price: "ab 1.500 €", text: "Festes Angebot nach dem Erstgespräch, abhängig vom Umfang." },
+  { label: "Betrieb und Support (monatlich)", price: "ab 300 €", text: "Inklusive Pflege, Support und Weiterentwicklung." },
 ];
 
 const PricingSection = () => (
   <section id="preise" className="section bg-paper text-paper-foreground">
     <div className="container-tight">
-      <Reveal><h2 className="text-headline text-paper-foreground">Klare Preise. <span className="text-primary">Keine Überraschungen.</span></h2></Reveal>
+      <Reveal><h2 className="text-headline text-paper-foreground">Transparente <span className="text-primary">Preise.</span></h2></Reveal>
       <div className="mt-14 grid gap-4 md:grid-cols-2">
         {plans.map((p, i) => (
           <Reveal key={p.label} delay={i * 100}>

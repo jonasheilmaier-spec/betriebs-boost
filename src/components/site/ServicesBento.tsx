@@ -3,18 +3,18 @@ import Reveal from "./Reveal";
 import { cn } from "@/lib/utils";
 
 const tiles = [
-  { icon: NotebookPen, title: "Digitales Berichtsheft", text: "Tagesbericht vom Handy, auch ohne Netz. Mit Fotos und PDF für den Auftraggeber.", cls: "md:col-span-2 md:row-span-2", big: true },
-  { icon: Clock, title: "Stunden & Auswertung", text: "Arbeitszeiten je Mitarbeiter und Baustelle. Übersicht für den Chef, jede Änderung nachvollziehbar." },
-  { icon: MailCheck, title: "E-Mail-Sortierung", text: "Anfragen nach oben, Werbung nach unten." },
-  { icon: Mic, title: "Sprachnachricht statt Tippen", text: "Aufgabe ins Handy sprechen, landet als To-do im Kalender." },
-  { icon: FileText, title: "Angebote & Rechnungen", text: "Aus Ihren Eckdaten entsteht der Entwurf. Angebunden an Ihre vorhandene Software (je nach Programm und Version)." },
-  { icon: PhoneCall, title: "Telefonassistent", text: "Geht ran, wenn Sie auf der Baustelle sind.", optional: true },
+  { icon: NotebookPen, title: "Digitales Berichtsheft", text: "Tagesberichte direkt vom Handy erfassen, auch ohne Netz, mit Fotos und PDF für den Auftraggeber.", cls: "md:col-span-2 md:row-span-2", big: true },
+  { icon: Clock, title: "Stundenerfassung und Auswertung", text: "Arbeitszeiten je Mitarbeiter und Baustelle auf einen Blick. Jede Änderung ist nachvollziehbar." },
+  { icon: MailCheck, title: "E-Mail-Sortierung", text: "Kundenanfragen werden erkannt und nach oben sortiert, Werbung und Rechnungen getrennt." },
+  { icon: Mic, title: "Sprachnachricht statt Tippen", text: "Aufgaben und Termine ins Handy sprechen. Sie erscheinen als Aufgabe im Kalender." },
+  { icon: FileText, title: "Angebote und Rechnungen", text: "Aus Ihren Angaben entsteht ein Entwurf, angebunden an Ihre vorhandene Software (je nach Programm und Version)." },
+  { icon: PhoneCall, title: "Telefonassistent", text: "Nimmt Anrufe an, wenn Sie auf der Baustelle sind, und sendet Ihnen eine Zusammenfassung.", optional: true },
 ];
 
 const ServicesBento = () => (
   <section id="leistungen" className="section bg-surface-soft">
     <div className="container-tight">
-      <Reveal><h2 className="text-headline">Was ich Ihnen <span className="text-primary">abnehme.</span></h2></Reveal>
+      <Reveal><h2 className="text-headline">Was ich für Sie <span className="text-primary">übernehme.</span></h2></Reveal>
       <div className="mt-14 grid auto-rows-fr gap-4 md:grid-cols-3">
         {tiles.map(({ icon: Icon, title, text, cls, big, optional }, i) => (
           <Reveal key={title} delay={i * 60} className={cn(cls)}>
@@ -32,7 +32,7 @@ const ServicesBento = () => (
         ))}
       </div>
       <p className="mt-10 text-lg text-muted-foreground">
-        Nicht alles auf einmal. Wir fangen dort an, wo es bei Ihnen <span className="text-foreground">am meisten Zeit kostet.</span>
+        Wir beginnen dort, wo bei Ihnen die meiste Zeit verloren geht.
       </p>
     </div>
   </section>

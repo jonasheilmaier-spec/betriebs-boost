@@ -58,8 +58,8 @@ const ContactForm = () => {
     <section id="kontakt" className="section bg-surface-soft">
       <div className="container-tight grid gap-10 lg:grid-cols-[1fr_1.2fr]">
         <div>
-          <h2 className="text-headline">Reden wir <span className="text-primary">drüber.</span></h2>
-          <p className="mt-6 text-xl text-muted-foreground">Kurzes Gespräch, kein Verkaufsdruck.</p>
+          <h2 className="text-headline">Erstgespräch <span className="text-primary">vereinbaren.</span></h2>
+          <p className="mt-6 text-xl text-muted-foreground">Kurz und unverbindlich. Ich melde mich zeitnah bei Ihnen.</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
             <Button asChild size="lg" variant="outline" className="h-14 rounded-[10px] border-input bg-card px-6 text-base">
               <a href={PHONE_TEL}><Phone className="h-5 w-5" /> Anrufen · {PHONE_DISPLAY}</a>

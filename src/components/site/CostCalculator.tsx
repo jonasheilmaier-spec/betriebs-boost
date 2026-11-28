@@ -33,12 +33,11 @@ const CostCalculator = () => {
             <Row label="Davon lässt sich sparen" value={share} display={`${share} %`} min={10} max={90} step={5} onChange={setShare} />
           </div>
           <div className="flex flex-col justify-center rounded-lg border border-border bg-card shadow-card p-7">
-            <p className="text-lg text-muted-foreground">Bis zu</p>
+            <p className="text-lg text-muted-foreground">Mögliche Einsparung pro Monat: bis zu</p>
             <p className="font-display text-6xl font-black leading-none sm:text-7xl" aria-live="polite">
               <CountUp value={result} format={formatEuro} />
             </p>
-            <p className="mt-2 text-lg text-muted-foreground">pro Monat</p>
-            <p className="mt-8 text-xs text-muted-foreground">Beispielrechnung, abhängig vom Betrieb.</p>
+            <p className="mt-8 text-xs text-muted-foreground">Beispielrechnung. Das Ergebnis hängt von Ihrem Betrieb ab.</p>
           </div>
         </div>
       </div>
